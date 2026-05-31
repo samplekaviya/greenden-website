@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Greenden - Products</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; }
+    .nav-bg { background-color: #d4edda; }
+    .footer-bg { background-color: #f0f7f0; }
+    .card-img {
+      width: 100%; height: 220px;
+      object-fit: cover;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); }
+    .product-card { transition: transform 0.2s, box-shadow 0.2s; }
+  </style>
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- ══════════ NAVBAR ══════════ -->
+  <nav class="nav-bg shadow-sm sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="text-2xl font-bold text-gray-800 tracking-wide">Greenden</a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="text-gray-600 hover:text-green-700 font-medium">Home</a>
+        <a href="product.html" class="text-gray-800 font-medium border-b-2 border-gray-800 pb-0.5">Products</a>
+        <a href="contact.html" class="text-gray-600 hover:text-green-700 font-medium">Contact</a>
+      </div>
+      <button class="md:hidden flex flex-col gap-1.5" onclick="document.getElementById('mobileNav').classList.toggle('hidden')">
+        <span class="block w-6 h-0.5 bg-gray-800"></span>
+        <span class="block w-6 h-0.5 bg-gray-800"></span>
+        <span class="block w-6 h-0.5 bg-gray-800"></span>
+      </button>
+    </div>
+    <div id="mobileNav" class="hidden md:hidden px-4 pb-3 flex flex-col gap-2">
+      <a href="index.html" class="text-gray-600">Home</a>
+      <a href="product.html" class="text-gray-800 font-medium">Products</a>
+      <a href="contact.html" class="text-gray-600">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ══════════ PAGE HEADER ══════════ -->
+  <section class="py-12 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <h1 class="text-3xl font-bold text-gray-900 text-center mb-6">Our Products</h1>
+      <!-- Search Bar -->
+      <div class="max-w-2xl mx-auto">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search for a Product..."
+          onkeyup="filterProducts()"
+          class="w-full border border-gray-300 rounded px-4 py-3 text-sm focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-400"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ PRODUCT GRID ══════════ -->
+  <section class="pb-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6" id="productGrid">
+
+        <!-- Product 1 -->
+        <div class="product-card text-center" data-name="rose plant">
+          <div class="rounded-lg overflow-hidden mb-3" style="height:220px;background:#e8f5e9">
+            <img src="https://images.unsplash.com/photo-1614594975525-e45190c55d0b?w=400&q=80" alt="Rose Plant" class="card-img" onerror="this.style.display='none';this.parentElement.innerHTML='<div style=\'font-size:4rem;display:flex;align-items:center;justify-content:center;height:100%\'>🌹</div>'"/>
+          </div>
+          <p class="font-semibold text-gray-800">Rose Plant</p>
+          <p class="text-gray-500 text-sm mb-3">$20</p>
+          <button onclick="addToCart('Rose Plant')" class="bg-gray-900 text-white px-4 py-1.5 rounded text-xs font-medium hover:bg-gray-700 transition">Add to Cart</button>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card text-center" data-name="lily plant">
+          <div class="rounded-lg overflow-hidden mb-3" style="height:220px;background:#e8f5e9">
+            <img src="https://images.unsplash.com/photo-1567748157439-651aca2ff064?w=400&q=80" alt="Lily Plant" class="card-img" onerror="this.style.display='none';this.parentElement.innerHTML='<div style=\'font-size:4rem;display:flex;align-items:center;justify-content:center;height:100%\'>🌸</div>'"/>
+          </div>
+          <p class="font-semibold text-gray-800">Lily Plant</p>
+          <p class="text-gray-500 text-sm mb-3">$20</p>
+          <button onclick="addToCart('Lily Plant')" class="bg-gray-900 text-white px-4 py-1.5 rounded text-xs font-medium hover:bg-gray-700 transition">Add to Cart</button>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card text-center" data-name="hibiscus rose">
+          <div class="rounded-lg overflow-hidden mb-3" style="height:220px;background:#e8f5e9">
+            <img src="https://images.unsplash.com/photo-1597305877032-0668b3c6413a?w=400&q=80" alt="Hibiscus Rose" class="card-img" onerror="this.style.display='none';this.parentElement.innerHTML='<div style=\'font-size:4rem;display:flex;align-items:center;justify-content:center;height:100%\'>🌺</div>'"/>
+          </div>
+          <p class="font-semibold text-gray-800">Hibiscus Rose</p>
+          <p class="text-gray-500 text-sm mb-3">$20</p>
+          <button onclick="addToCart('Hibiscus Rose')" class="bg-gray-900 text-white px-4 py-1.5 rounded text-xs font-medium hover:bg-gray-700 transition">Add to Cart</button>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card text-center" data-name="new pet plant">
+          <div class="rounded-lg overflow-hidden mb-3" style="height:220px;background:#e8f5e9">
+            <img src="https://images.unsplash.com/photo-1520412099551-62b6bafeb5bb?w=400&q=80" alt="New pet plant" class="card-img" onerror="this.style.display='none';this.parentElement.innerHTML='<div style=\'font-size:4rem;display:flex;align-items:center;justify-content:center;height:100%\'>🪴</div>'"/>
+          </div>
+          <p class="font-semibold text-gray-800">New pet plant</p>
+          <p class="text-gray-500 text-sm mb-3">$20</p>
+          <button onclick="addToCart('New pet plant')" class="bg-gray-900 text-white px-4 py-1.5 rounded text-xs font-medium hover:bg-gray-700 transition">Add to Cart</button>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product-card text-center" data-name="snake plant">
+          <div class="rounded-lg overflow-hidden mb-3" style="height:220px;background:#e8f5e9">
+            <img src="https://images.unsplash.com/photo-1493760304760-14049ee81de0?w=400&q=80" alt="Snake Plant" class="card-img" onerror="this.style.display='none';this.parentElement.innerHTML='<div style=\'font-size:4rem;display:flex;align-items:center;justify-content:center;height:100%\'>🌵</div>'"/>
+          </div>
+          <p class="font-semibold text-gray-800">Snake Plant</p>
+          <p class="text-gray-500 text-sm mb-3">$25</p>
+          <button onclick="addToCart('Snake Plant')" class="bg-gray-900 text-white px-4 py-1.5 rounded text-xs font-medium hover:bg-gray-700 transition">Add to Cart</button>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="product-card text-center" data-name="monstera plant">
+          <div class="rounded-lg overflow-hidden mb-3" style="height:220px;background:#e8f5e9">
+            <img src="https://images.unsplash.com/photo-1614594765539-b1af0f1a75e1?w=400&q=80" alt="Monstera Plant" class="card-img" onerror="this.style.display='none';this.parentElement.innerHTML='<div style=\'font-size:4rem;display:flex;align-items:center;justify-content:center;height:100%\'>🪴</div>'"/>
+          </div>
+          <p class="font-semibold text-gray-800">Monstera Plant</p>
+          <p class="text-gray-500 text-sm mb-3">$35</p>
+          <button onclick="addToCart('Monstera Plant')" class="bg-gray-900 text-white px-4 py-1.5 rounded text-xs font-medium hover:bg-gray-700 transition">Add to Cart</button>
+        </div>
+
+        <!-- Product 7 -->
+        <div class="product-card text-center" data-name="lavender plant">
+          <div class="rounded-lg overflow-hidden mb-3" style="height:220px;background:#e8f5e9">
+            <img src="https://images.unsplash.com/photo-1468327768560-75b778cbb551?w=400&q=80" alt="Lavender Plant" class="card-img" onerror="this.style.display='none';this.parentElement.innerHTML='<div style=\'font-size:4rem;display:flex;align-items:center;justify-content:center;height:100%\'>💜</div>'"/>
+          </div>
+          <p class="font-semibold text-gray-800">Lavender Plant</p>
+          <p class="text-gray-500 text-sm mb-3">$18</p>
+          <button onclick="addToCart('Lavender Plant')" class="bg-gray-900 text-white px-4 py-1.5 rounded text-xs font-medium hover:bg-gray-700 transition">Add to Cart</button>
+        </div>
+
+        <!-- Product 8 -->
+        <div class="product-card text-center" data-name="jade plant">
+          <div class="rounded-lg overflow-hidden mb-3" style="height:220px;background:#e8f5e9">
+            <img src="https://images.unsplash.com/photo-1508022713622-df2d8fb7b4cd?w=400&q=80" alt="Jade Plant" class="card-img" onerror="this.style.display='none';this.parentElement.innerHTML='<div style=\'font-size:4rem;display:flex;align-items:center;justify-content:center;height:100%\'>🌱</div>'"/>
+          </div>
+          <p class="font-semibold text-gray-800">Jade Plant</p>
+          <p class="text-gray-500 text-sm mb-3">$15</p>
+          <button onclick="addToCart('Jade Plant')" class="bg-gray-900 text-white px-4 py-1.5 rounded text-xs font-medium hover:bg-gray-700 transition">Add to Cart</button>
+        </div>
+
+      </div>
+      <!-- No results message -->
+      <p id="noResults" class="text-center text-gray-400 mt-10 hidden">No products found.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="footer-bg py-10">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">Greenden</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">The Standard chunk of Lorem ipsum used since the 1500s is reproduced below for those interest</p>
+          <p class="text-gray-400 text-xs mt-4">© 2021 Greenday.com</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-gray-800 mb-3">Quick Links</h4>
+          <ul class="text-gray-500 text-sm space-y-2">
+            <li><a href="index.html" class="hover:text-green-700">Home</a></li>
+            <li><a href="product.html" class="hover:text-green-700">Products</a></li>
+            <li><a href="contact.html" class="hover:text-green-700">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-gray-800 mb-3">Contact Info</h4>
+          <p class="text-gray-500 text-sm">📍 Chennai, Tamil Nadu</p>
+          <p class="text-gray-500 text-sm mt-1">📧 hello@greenden.in</p>
+          <p class="text-gray-500 text-sm mt-1">📞 +91 98765 43210</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+ 
+</body>
+</html>
